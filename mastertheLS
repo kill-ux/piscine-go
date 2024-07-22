@@ -1,5 +1,2 @@
-ls
-ls -A
-ls -A | tr '\n' ','
-ls -lt
- ls -F
+
+ls -Amp  | tr  '\n' ','
