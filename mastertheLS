@@ -1,2 +1,2 @@
 
-ls -Amp  | tr  '\n' ','
+ls -Amp  | tr  -d " "
