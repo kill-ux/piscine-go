@@ -1,1 +1,1 @@
-echo "Hellow world"
+echo "Hello choumi!"
