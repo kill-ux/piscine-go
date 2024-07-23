@@ -1,1 +1,1 @@
-find . -type f -name "*.sh" | sed s/.sh//g | tr -d "./" | sort -r 
+find . -iname "*.sh" -printf "%f\n" | cut -d "." -f1 | cut -d "/" -f2
