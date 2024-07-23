@@ -1,0 +1,1 @@
+curl https://learn.zone01oujda.ma/assets/superhero/all.json | jq " .[] | select( .id ==  $HIRO_ID ) | .connections.relatives " | tr -d "\""
