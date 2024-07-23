@@ -1,1 +1,1 @@
-ls . | wc -l 
+find . -type d | wc -l
