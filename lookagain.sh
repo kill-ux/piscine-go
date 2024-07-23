@@ -1,1 +1,1 @@
-find -name "*.sh" | tr -d ".sh" | tr -d "/" | sort -r 
+find -name "*.sh" | sed s/.sh//g | tr -d "./" | sort -r 
