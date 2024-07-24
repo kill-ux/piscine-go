@@ -22,5 +22,4 @@ func PrintNbr(n int) {
 	for i := 0; i < len(result); i++ {
 		z01.PrintRune(rune(result[i]))
 	}
-	z01.PrintRune('\n')
 }
