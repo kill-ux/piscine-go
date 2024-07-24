@@ -4,8 +4,8 @@ import (
 	"github.com/01-edu/z01"
 )
 
-func PrintNbr() {
-	num := 1234
+func PrintNbr(n int) {
+	num := n
 	moin := num
 	result := ""
 	for num != 0 {
