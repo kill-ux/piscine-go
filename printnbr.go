@@ -26,5 +26,4 @@ func PrintNbr(n int) {
 			z01.PrintRune(rune(result[i]))
 		}
 	}
-	
 }
