@@ -5,17 +5,16 @@ import (
 )
 
 func PrintNbr(n int) {
-	num := n
-	moin := num
+	moin := n
 	result := ""
-	for num != 0 {
-		m := num % 10
+	for n != 0 {
+		m := n % 10
 		if m < 0 {
 			m = -m
 		}
 		str := string('0' + m)
 		result = str + result
-		num = num / 10
+		n = n / 10
 	}
 	if moin < 0 {
 		z01.PrintRune('-')
