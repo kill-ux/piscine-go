@@ -8,7 +8,7 @@ import (
 
 func PrintNbr(n int) {
 	result := strconv.Itoa(n)
-    for i:= 0; i<len(result); i++ {
+    for i := 0; i < len(result); i++ {
 		z01.PrintRune(rune(result[i]))
 	}
 	z01.PrintRune('\n')
