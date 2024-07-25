@@ -1,6 +1,6 @@
 package piscine
 
-func Atoi(s signing) int {
+func Atoi(s string) int {
 	num := 0
 	sign := 1
 	for i, element := range s {
