@@ -19,6 +19,7 @@ func printCombNRecursive(n int, current string, start int) {
 		printCombNRecursive(n-1, current+string('0'+i), i+1)
 	}
 }
+
 func PrintCombN(n int) {
 	printCombNRecursive(n, "", 0)
 	z01.PrintRune('\n')
