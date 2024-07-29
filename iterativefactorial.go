@@ -1,8 +1,4 @@
-package main
-
-import (
-	"fmt"
-)
+package piscine
 
 func IterativeFactorial(nb int) int {
 	if nb < 0 || nb > 20 {
@@ -14,9 +10,4 @@ func IterativeFactorial(nb int) int {
 			return nb * IterativeFactorial(nb-1)
 		}
 	}
-}
-
-func main() {
-	arg := 0
-	fmt.Println(IterativeFactorial(arg))
 }
