@@ -1,6 +1,4 @@
-package main
-
-import "fmt"
+package piscine
 
 func IterativePower(nb int, power int) int {
 	if power == 0 {
@@ -16,8 +14,4 @@ func IterativePower(nb int, power int) int {
 		}
 		return result
 	}
-}
-
-func main() {
-	fmt.Print(IterativePower(-2, 45))
 }
