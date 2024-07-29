@@ -6,10 +6,13 @@ func IterativePower(nb int, power int) int {
 	} else if nb == 0 {
 		return 0
 	}
-
-	result := 1
-	for i := 1; i <= power; i++ {
-		result *= nb
+	if power < 0 {
+		return 0
+	} else {
+		result := 1
+		for i := 1; i <= power; i++ {
+			result *= nb
+		}
+		return result
 	}
-	return result
 }
