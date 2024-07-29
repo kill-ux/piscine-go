@@ -14,14 +14,10 @@ func IterativePower(nb int, power int) int {
 		for i := 1; i <= power; i++ {
 			result *= nb
 		}
-		if result <= 9223372036854775807 {
-			return result
-		} else {
-			return 0
-		}
+		return result
 	}
 }
 
 func main() {
-	fmt.Print(IterativePower(-2, 2))
+	fmt.Print(IterativePower(-2, 45))
 }
