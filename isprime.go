@@ -1,8 +1,4 @@
-package main
-
-import (
-	"fmt"
-)
+package piscine
 
 func IsPrime(nb int) bool {
 	result := false
@@ -17,9 +13,4 @@ func IsPrime(nb int) bool {
 		}
 	}
 	return result
-}
-
-func main() {
-	fmt.Println(IsPrime(23))
-	fmt.Println(IsPrime(-5))
 }
