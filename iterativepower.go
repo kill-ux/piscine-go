@@ -17,7 +17,7 @@ func IterativePower(nb int, power int) int {
 			}
 		} else {
 			result = nb * IterativePower(nb, power-1)
-			if result <= math.MaxInt {
+			if result <= IterativePower(2,63) {
 				return result
 			} else {
 				return 0
