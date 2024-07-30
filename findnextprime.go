@@ -3,9 +3,7 @@ package piscine
 func FindNextPrime(nb int) int {
 	result := true
 	res := false
-	if nb <= 1 {
-		return 1
-	} else if nb == 2 {
+	if nb <= 2 {
 		return 2
 	} else if nb == 3 {
 		return 3
