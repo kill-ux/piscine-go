@@ -3,7 +3,7 @@ package piscine
 func AlphaCount(s string) int {
 	count := 0
 	for _,e := range {
-		if e >= 'A' && e <= 'Z' || a >= 'a' && a<= 'z' {
+		if (e >= 'A' && e <= 'Z') || (e >= 'a' && e<= 'z') {
 			count++
 		}
 	}
