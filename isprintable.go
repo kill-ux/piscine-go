@@ -1,8 +1,4 @@
-package main
-
-import (
-	"fmt"
-)
+package piscine
 
 func IsPrintable(s string) bool {
 	if s != "" {
@@ -20,9 +16,4 @@ func IsPrintable(s string) bool {
 		return false
 	}
 	return false
-}
-
-func main() {
-	fmt.Println(IsPrintable("Hello"))
-	fmt.Println(IsPrintable("Hello\n"))
 }
