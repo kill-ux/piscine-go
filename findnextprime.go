@@ -1,12 +1,8 @@
-package main
-
-import (
-	"fmt"
-)
+package piscine
 
 func FindNextPrime(nb int) int {
 	result := true
-	res := 
+	res := false
 	if nb <= 1 {
 		return 1
 	} else if nb == 2 {
@@ -14,28 +10,18 @@ func FindNextPrime(nb int) int {
 	} else if nb == 3 {
 		return 3
 	}
-	for j := nb ; result ; j++ {
+	for j := nb; result; j++ {
 		for i := 2; i < j; i++ {
 			if j%i == 0 {
-				result = false
+				res = false
+				break
 			} else {
-				result = true
+				res = true
 			}
 		}
-		if result {
-
+		if res {
+			return j
 		}
 	}
-
-
-	i := nb
-	for nb%i != 0 {
-		i = i + 1
-	}
-	return i
-}
-
-func main() {
-	fmt.Println(FindNextPrime(5))
-	fmt.Println(FindNextPrime(4))
+	return 1
 }
