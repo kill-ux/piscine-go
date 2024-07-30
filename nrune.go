@@ -6,5 +6,5 @@ func NRune(s string, n int) rune {
 	} else if n <= len(s) {
 		return []rune(s)[n-1]
 	}
-	return ' '
+	return '\x00'
 }
