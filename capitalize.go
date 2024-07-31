@@ -1,8 +1,4 @@
-package main
-
-import (
-	"fmt"
-)
+package piscine
 
 func Capitalize(s string) string {
 	str := []rune(s)
@@ -22,8 +18,4 @@ func Capitalize(s string) string {
 		return string(str)
 	}
 	return string(str)
-}
-
-func main() {
-	fmt.Println(Capitalize(":FB{Y!nhTUVL)"))
 }
