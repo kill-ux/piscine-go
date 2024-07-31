@@ -1,8 +1,4 @@
-package main
-
-import (
-	"fmt"
-)
+package piscine
 
 func Capitalize(s string) string {
 	str := []rune(s)
@@ -17,7 +13,7 @@ func Capitalize(s string) string {
 					if (str[i-1] < 'a' || str[i-1] > 'z') && (str[i-1] < 'A' || str[i-1] > 'Z') && (str[i-1] < '0' || str[i-1] > '9') {
 						str[i] = e - 32
 					}
-				} else if (e >= 'A' && e <= 'Z') && ((str[i-1] >= 'A' && str[i-1] <= 'Z') || (str[i-1] >= '0' && str[i-1] <= '9') ||  (str[i-1] >= 'a' && str[i-1] <= 'z'))  {
+				} else if (e >= 'A' && e <= 'Z') && ((str[i-1] >= 'A' && str[i-1] <= 'Z') || (str[i-1] >= '0' && str[i-1] <= '9') || (str[i-1] >= 'a' && str[i-1] <= 'z')) {
 					str[i] = e + 32
 				}
 			}
@@ -26,8 +22,4 @@ func Capitalize(s string) string {
 		return string(str)
 	}
 	return string(str)
-}
-
-func main() {
-	fmt.Println(Capitalize(":FB{Y!nhT6UVL)m"))
 }
