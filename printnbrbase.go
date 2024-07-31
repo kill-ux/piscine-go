@@ -1,0 +1,41 @@
+package piscine
+
+import (
+	"github.com/01-edu/z01"
+)
+
+func PrintNbrBase(nbr int, base string) {
+	breckloop := true
+	str := ""
+	le := len(base)
+
+	for i, item1 := range base {
+		if item1 == '-' || item1 == '+' {
+			breckloop = false
+		}
+		for _, item2 := range base[i+1:] {
+			if item1 == item2 {
+				breckloop = false
+				break
+			}
+		}
+	}
+
+	if breckloop && le >= 2 {
+		if nbr < 0 {
+			nbr *= -1
+			z01.PrintRune('-')
+		}
+		for nbr != 0 {
+			mod := nbr % le
+			str = string(base[mod]) + str
+			nbr = nbr / le
+		}
+		for _, e := range str {
+			z01.PrintRune(rune(e))
+		}
+	} else {
+		z01.PrintRune('N')
+		z01.PrintRune('V')
+	}
+}
