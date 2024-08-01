@@ -7,14 +7,10 @@ import (
 )
 
 func main() {
-	str := ""
-	for _, v := range os.Args[1:] {
-		str = v + " " + str
-	}
-	for _, e := range str {
-		z01.PrintRune(rune(e))
-		if e == ' ' {
-			z01.PrintRune('\n')
+	for i := len(os.Args) - 1; i >= 1; i-- {
+		for _, e := range os.Args[i] {
+			z01.PrintRune(rune(e))
 		}
+		z01.PrintRune('\n')
 	}
 }
