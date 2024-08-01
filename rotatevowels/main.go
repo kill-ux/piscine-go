@@ -21,7 +21,7 @@ func PrintStr(s string) {
 
 func main() {
 	slic := []rune{}
-	if len(os.Args) >= 1 {
+	if len(os.Args[1:]) >= 1 {
 		for i, a := range os.Args[1:] {
 			for _, e := range a {
 				slic = append(slic, rune(e))
@@ -30,11 +30,10 @@ func main() {
 				slic = append(slic, ' ')
 			}
 		}
-
 		lastRune := len(slic)
-		for i := 0; i < len(slic)/2; i++ {
+		for i := 0; i <= len(slic)/2; i++ {
 			if Vowel(slic[i]) {
-				for j := lastRune - 1; j > len(slic)/2; j-- {
+				for j := lastRune - 1; j >= len(slic)/2; j-- {
 					if Vowel(slic[j]) {
 						slic[i], slic[j] = slic[j], slic[i]
 						lastRune = j
@@ -43,9 +42,7 @@ func main() {
 				}
 			}
 		}
-
 		PrintStr(string(slic))
-
 	}
 	z01.PrintRune('\n')
 }
