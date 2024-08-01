@@ -9,7 +9,7 @@ import (
 func main() {
 	str := ""
 	arg := os.Args[0]
-	for i := len(arg) - 1; i >= 0 ; i-- {
+	for i := len(arg) - 1; i >= 0; i-- {
 		if arg[i] == '/' {
 			break
 		}
