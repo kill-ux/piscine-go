@@ -1,8 +1,4 @@
-package main
-
-import (
-	"fmt"
-)
+package piscine
 
 func Split(s, sep string) []string {
 	slice := []string{}
@@ -17,9 +13,4 @@ func Split(s, sep string) []string {
 	}
 	slice = append(slice, s[start:])
 	return slice
-}
-
-func main() {
-	s := "HelloHAhowHAareHAyou?"
-	fmt.Printf("%#v\n", Split(s, "HA"))
 }
