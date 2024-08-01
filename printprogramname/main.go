@@ -16,7 +16,7 @@ func main() {
 		str = string(arg[i]) + str
 	}
 	for _, v := range str {
-		z01.PrintRune(v)
+		z01.PrintRune(rune(v))
 	}
 	z01.PrintRune('\n')
 }
