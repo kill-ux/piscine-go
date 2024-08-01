@@ -1,8 +1,4 @@
-package main
-
-import (
-	"fmt"
-)
+package piscine
 
 func SplitWhiteSpaces(s string) []string {
 	tab := []string{}
@@ -18,8 +14,4 @@ func SplitWhiteSpaces(s string) []string {
 		}
 	}
 	return tab
-}
-
-func main() {
-	fmt.Printf("%#v\n", SplitWhiteSpaces(""))
 }
