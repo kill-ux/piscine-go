@@ -8,7 +8,6 @@ func PrintNbrBase(nbr int, base string) {
 	breckloop := true
 	str := ""
 	le := len(base)
-
 	for i, item1 := range base {
 		if item1 == '-' || item1 == '+' {
 			breckloop = false
@@ -20,7 +19,6 @@ func PrintNbrBase(nbr int, base string) {
 			}
 		}
 	}
-
 	if breckloop && le >= 2 {
 		if nbr < 0 {
 			nbr *= -1
