@@ -25,7 +25,7 @@ func PrintNbrBase(nbr int, base string) {
 			nbr *= -1
 			z01.PrintRune('-')
 		}
-		for nbr != 0 {
+		for nbr > 0 {
 			mod := nbr % le
 			str = string(base[mod]) + str
 			nbr = nbr / le
