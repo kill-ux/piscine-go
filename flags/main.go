@@ -76,11 +76,7 @@ func main() {
 			}
 
 		} else {
-			if len(tab) <= 1 {
-				par1 = tab[0]
-			} else {
-				par1 = tab[1]
-			}
+			par1 = tab[0]
 		}
 
 		fmt.Print(par1)
