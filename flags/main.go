@@ -61,7 +61,7 @@ func main() {
 				}
 			}
 
-			if  tab[0][:2] == "-o" || tab[0][:7] == "--order" ||  tab[1] == "-o" || tab[1] == "--order" {
+			if tab[0][:2] == "-o" || tab[0][:7] == "--order" || tab[1] == "-o" || tab[1] == "--order" {
 				if len(tab) == 3 {
 					par1 += tab[2]
 					T := []rune(par1)
