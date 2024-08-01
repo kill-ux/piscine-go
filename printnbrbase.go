@@ -20,6 +20,10 @@ func PrintNbrBase(nbr int, base string) {
 			}
 		}
 	}
+	if nbr < 0 {
+		nbr *= -1
+		z01.PrintRune('-')
+	}
 	if breckloop && le >= 2 {
 		if nbr < 0 {
 			nbr *= -1
