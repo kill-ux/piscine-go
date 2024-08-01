@@ -5,6 +5,9 @@ func SplitWhiteSpaces(s string) []string {
 	str := ""
 	if s != "" {
 		for i, e := range s {
+			if i == 0 && e == ' ' || i == len(s) && e == ' ' {
+				continue
+			}
 			if i == len(s)-1 {
 				str += string(e)
 			}
