@@ -11,6 +11,7 @@ func PrintNbrBase(nbr int, base string) {
 	for i, item1 := range base {
 		if item1 == '-' || item1 == '+' {
 			breckloop = false
+			break
 		}
 		for _, item2 := range base[i+1:] {
 			if item1 == item2 {
