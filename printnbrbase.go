@@ -20,16 +20,14 @@ func PrintNbrBase(nbr int, base string) {
 			}
 		}
 	}
-	if nbr < 0 {
-		nbr *= -1
-		z01.PrintRune('-')
-	}
+	
 	if breckloop && le >= 2 {
 		if nbr < 0 {
+
 			nbr *= -1
 			z01.PrintRune('-')
 		}
-		for nbr > 0 {
+		for nbr > 0 && nbr < 9223372036854775807{
 			mod := nbr % le
 			str = string(base[mod]) + str
 			nbr = nbr / le
