@@ -33,7 +33,7 @@ func main() {
 		lastRune := len(slic)
 		for i := 0; i <= len(slic)/2; i++ {
 			if Vowel(slic[i]) {
-				for j := lastRune - 1; j >= len(slic)/2; j-- {
+				for j := lastRune - 1; j >= i; j-- {
 					if Vowel(slic[j]) {
 						slic[i], slic[j] = slic[j], slic[i]
 						lastRune = j
