@@ -35,28 +35,33 @@ func main() {
 		if tab[0][0] == '-' {
 			for i, e := range tab[0] {
 				if e != '=' {
-					if i == 2 {
-						insert = tab[0][:1]
+					if i == 1 {
+						insert = tab[0][:2]
 					} else if i == 7 {
 						insert = tab[0][:8]
 					}
 				} else {
-					if (insert == "--insert" || insert == "-i") && (tab[0][8] == '=' || tab[0][2] == '=') {
+					if insert == "--insert" || insert == "-i" {
 						for _, x := range tab[0][i+1:] {
 							par1 += string(x)
 						}
 					}
 				}
 			}
-			if tab[0][2] == 'i' || tab[0][1] == 'i' {
-				if len(tab) >= 1 && (tab[0][:8] == "--insert" || tab[0][:1] == "-i") {
-					if tab[1][0] != '-' {
-						par1 = tab[1] + par1
-					}
+
+			if len(tab) >= 1 && (insert == "--insert") {
+				if tab[1][0] != '-' {
+					par1 = tab[1] + par1
 				}
 			}
 
-			if tab[0][:7] == "--order" || tab[0][:2] == "-o" || tab[1] == "-o" || tab[1] == "--order" {
+			if len(tab) >= 1 && tab[0][:2] == "-i" {
+				if tab[1][0] != '-' {
+					par1 = tab[1] + par1
+				}
+			}
+
+			if tab[1] == "-o" || tab[1] == "--order" {
 				if len(tab) == 3 {
 					par1 += tab[2]
 					T := []rune(par1)
@@ -70,8 +75,28 @@ func main() {
 				}
 			}
 
+			if tab[0][1] == 'o' {
+				if tab[0][:7] == "--order" || tab[0][:2] == "-o" {
+					if len(tab) == 3 {
+						par1 += tab[2]
+						T := []rune(par1)
+						sort(T)
+						par1 = string(T)
+					} else if len(tab) == 2 {
+						par1 += tab[1]
+						T := []rune(par1)
+						sort(T)
+						par1 = string(T)
+					}
+				}
+			}
+
 		} else {
-			par1 = tab[0]
+			if len(tab) <= 1 {
+				par1 = tab[0]
+			} else {
+				par1 = tab[1]
+			}
 		}
 
 		fmt.Print(par1)
