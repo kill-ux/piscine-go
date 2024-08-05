@@ -28,7 +28,5 @@ func ConvertBase(nbr, baseFrom, baseTo string) string {
 		nbrInt = nbrInt / tole
 		newNbr = string(baseTo[mod]) + newNbr
 	}
-
 	return newNbr
-
 }
