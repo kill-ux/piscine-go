@@ -1,8 +1,9 @@
 package main
 
 import (
-	"github.com/01-edu/z01"
 	"strconv"
+
+	"github.com/01-edu/z01"
 )
 
 type point struct {
@@ -18,7 +19,7 @@ func setPoint(ptr *point) {
 func main() {
 	points := &point{}
 	setPoint(points)
-	
+
 	strA := strconv.Itoa(points.x)
 	strB := strconv.Itoa(points.y)
 	tab := []string{"x = ", strA, ", ", "y = ", strB}
