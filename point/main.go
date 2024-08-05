@@ -14,39 +14,29 @@ func setPoint(ptr *point) {
 	ptr.y = 21
 }
 
-func intToStr(a int) string {
-	str := ""
+func main() {
+	points := &point{}
+	setPoint(points)
+	strA := ""
+	a := points.x
 	for a != 0 {
 		mod := a % 10
 		a = a / 10
-		str = string(mod+48) + str
+		strA = string(mod+48) + strA
 	}
-	return str
-}
+	a = points.y
+	strB := ""
+	for a != 0 {
+		mod := a % 10
+		a = a / 10
+		strB = string(mod+48) + strB
+	}
+	tab := []string{"x = ", strA, ", ", "y = ", strB}
 
-func printStr(a, b int) {
-	z01.PrintRune('x')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-	for _, e := range intToStr(a) {
-		z01.PrintRune(e)
-	}
-	z01.PrintRune(',')
-	z01.PrintRune(' ')
-	z01.PrintRune('y')
-	z01.PrintRune(' ')
-	z01.PrintRune('=')
-	z01.PrintRune(' ')
-	for _, e := range intToStr(b) {
-		z01.PrintRune(e)
+	for _, str := range tab {
+		for _, ch := range str {
+			z01.PrintRune(ch)
+		}
 	}
 	z01.PrintRune('\n')
-}
-
-func main() {
-	points := &point{}
-
-	setPoint(points)
-	printStr(points.x, points.y)
 }
