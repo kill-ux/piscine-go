@@ -14,12 +14,7 @@ func setPoint(ptr *point) {
 	ptr.y = 21
 }
 
-// Helper function to convert an integer to a string representation
 func intToStr(n int) string {
-	if n == 0 {
-		return "0"
-	}
-	
 	digits := []rune{}
 	for n > 0 {
 		digits = append([]rune{rune('0' + n%10)}, digits...)
@@ -31,8 +26,6 @@ func intToStr(n int) string {
 func main() {
 	points := &point{}
 	setPoint(points)
-
-	// Printing x = followed by the value of x
 	for _, r := range "x = " {
 		z01.PrintRune(r)
 	}
@@ -40,8 +33,6 @@ func main() {
 	for _, r := range xStr {
 		z01.PrintRune(r)
 	}
-
-	// Printing , y = followed by the value of y
 	for _, r := range ", y = " {
 		z01.PrintRune(r)
 	}
