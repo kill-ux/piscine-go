@@ -1,10 +1,6 @@
 package main
 
-import (
-	"strconv"
-
-	"github.com/01-edu/z01"
-)
+import "github.com/01-edu/z01"
 
 type point struct {
 	x int
@@ -17,17 +13,40 @@ func setPoint(ptr *point) {
 }
 
 func main() {
+	xStr := "x = "
+	yStr := "y = "
 	points := &point{}
+
 	setPoint(points)
 
-	strA := strconv.Itoa(points.x)
-	strB := strconv.Itoa(points.y)
-	tab := []string{"x = ", strA, ", ", "y = ", strB}
+	xmassiv := []rune{}
+	ymassiv := []rune{}
 
-	for _, str := range tab {
-		for _, ch := range str {
-			z01.PrintRune(ch)
-		}
+	xVal := points.x
+	yVal := points.y
+
+	for xVal != 0 {
+		xmassiv = append(xmassiv, rune(xVal%10))
+		xVal /= 10
+	}
+	for _, val := range xStr {
+		z01.PrintRune(rune(val))
+	}
+	for i := len(xmassiv) - 1; i >= 0; i-- {
+		z01.PrintRune(xmassiv[i] + 48)
+	}
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+
+	for yVal != 0 {
+		ymassiv = append(ymassiv, rune(yVal%10))
+		yVal /= 10
+	}
+	for _, val := range yStr {
+		z01.PrintRune(rune(val))
+	}
+	for i := len(ymassiv) - 1; i >= 0; i-- {
+		z01.PrintRune(ymassiv[i] + 48)
 	}
 	z01.PrintRune('\n')
 }
