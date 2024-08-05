@@ -10,7 +10,7 @@ type boolean int
 
 const (
 	yes boolean = 1
-	no boolean = 0
+	no  boolean = 0
 )
 
 func printStr(s string) {
