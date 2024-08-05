@@ -36,8 +36,8 @@ func isEven(nbr int) boolean {
 }
 
 const (
-	EvenMsg = "The number of arguments is even."
-	OddMsg  = "The number of arguments is odd."
+	EvenMsg = "I have an even number of arguments"
+	OddMsg  = "I have an odd number of arguments"
 )
 
 func main() {
