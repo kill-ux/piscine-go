@@ -45,11 +45,7 @@ func main() {
 				return
 			}
 			Tab := make([]byte, stat.Size())
-			_, err = file.Read(Tab)
-			if err != nil {
-				printString("Error reading file: " + err.Error() + "\n")
-				return
-			}
+			file.Read(Tab)
 			printString(string(Tab))
 			file.Close()
 		}
