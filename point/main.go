@@ -4,31 +4,19 @@ import (
 	"github.com/01-edu/z01"
 )
 
-type IntToString struct {
-	Value int
-}
-
-func (its IntToString) ToString() string {
-	const maxDigits = 10
-	if its.Value == 0 {
-		return "0"
-	}
-	digits := [maxDigits]rune{}
-	i := 0
-	for its.Value > 0 {
-		digits[i] = rune('0' + its.Value%10)
-		its.Value /= 10
-		i++
-	}
-	for j := 0; j < i/2; j++ {
-		digits[j], digits[i-1-j] = digits[i-1-j], digits[j]
-	}
-	return string(digits[:i])
-}
-
 type point struct {
 	x int
 	y int
+}
+
+func (p point) ToString(value int) string {
+	digits := []rune{}
+	for value > 0 {
+		digits = append(digits, rune('0'+value%10))
+		value /= 10
+	}
+	digits[0], digits[1] = digits[1], digits[0]
+	return string(digits)
 }
 
 func setPoint(ptr *point) {
@@ -39,10 +27,8 @@ func setPoint(ptr *point) {
 func main() {
 	points := &point{}
 	setPoint(points)
-	x := IntToString{Value: points.x}
-	y := IntToString{Value: points.y}
-	strX := x.ToString()
-	strY := y.ToString()
+	strX := points.ToString(points.x)
+	strY := points.ToString(points.y)
 	str := "x = " + strX + ", y = " + strY
 	for _, r := range str {
 		z01.PrintRune(r)
