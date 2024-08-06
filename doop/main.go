@@ -49,9 +49,6 @@ func IntToString(n int) string {
 
 func Art(op string, num1, num2 int) string {
 	var result int
-	if num1 >= 9223372036854775807 || num1 <= -9223372036854775808 || num2 >= 9223372036854775807 || num2 <= -9223372036854775808 {
-		return ""
-	}
 	switch op {
 	case "+":
 		result = num1 + num2
@@ -81,6 +78,9 @@ func Art(op string, num1, num2 int) string {
 }
 
 func Verify(a string) bool {
+	if a >= "9223372036854775807" && a >= "-9223372036854775808" && len(a) >= len("9223372036854775807") {
+		return false
+	}
 	if len(a) == 0 {
 		return false
 	}
