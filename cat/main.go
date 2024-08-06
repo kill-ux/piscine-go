@@ -35,7 +35,7 @@ func main() {
 				printString("ERROR: ")
 				printString(err.Error())
 				z01.PrintRune('\n')
-				printString("exit status 1")
+				os.Exit(1)
 				return
 			}
 
