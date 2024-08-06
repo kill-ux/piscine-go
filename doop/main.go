@@ -49,7 +49,7 @@ func IntToString(n int) string {
 
 func Art(op string, num1, num2 int) string {
 	var result int
-	if num1 <= 9223372036854775807 || num1 >= -9223372036854775808 || num2 <= 9223372036854775807 || num2 >= -9223372036854775808 {
+	if num1 >= 9223372036854775807 || num1 <= -9223372036854775808 || num2 >= 9223372036854775807 || num2 <= -9223372036854775808 {
 		return ""
 	}
 	switch op {
