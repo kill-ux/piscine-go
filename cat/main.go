@@ -47,7 +47,7 @@ func main() {
 				printString("Error reading file: " + err.Error() + "\n")
 				return
 			}
-			printString(string(Tab) + "\n")
+			printString(string(Tab))
 			file.Close()
 		}
 	}
