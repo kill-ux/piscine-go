@@ -16,11 +16,7 @@ func main() {
 	le := len(os.Args)
 	if le == 1 {
 		T := make([]byte, 1000)
-		n, err := os.Stdin.Read(T)
-		if err != nil && err.Error() != "EOF" {
-			printString("Error reading from standard input: " + err.Error() + "\n")
-			return
-		}
+		n, _ := os.Stdin.Read(T)
 		if n > 0 {
 			T = T[:n-1]
 			for string(T) == "Hello" {
@@ -36,7 +32,6 @@ func main() {
 				printString(err.Error())
 				z01.PrintRune('\n')
 				os.Exit(1)
-				return
 			}
 			stat, _ := file.Stat()
 			Tab := make([]byte, stat.Size())
