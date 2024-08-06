@@ -38,12 +38,7 @@ func main() {
 				os.Exit(1)
 				return
 			}
-
-			stat, errState := file.Stat()
-			if errState != nil {
-				printString("size non\n")
-				return
-			}
+			stat, _ := file.Stat()
 			Tab := make([]byte, stat.Size())
 			file.Read(Tab)
 			printString(string(Tab))
