@@ -23,7 +23,7 @@ func main() {
 		}
 		if n > 0 {
 			T = T[:n-1]
-			if string(T) == "Hello" {
+			for string(T) == "Hello" {
 				printString(string(T) + "\n")
 			}
 			printString(string(T) + "\n")
