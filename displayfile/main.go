@@ -19,7 +19,7 @@ func main() {
 		}
 		Tab := make([]byte, stat.Size())
 		file.Read(Tab)
-		fmt.Println(string(Tab))
+		fmt.Print(string(Tab))
 		file.Close()
 	}
 }
