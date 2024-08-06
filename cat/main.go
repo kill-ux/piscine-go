@@ -1,9 +1,15 @@
 package main
 
 import (
-	"fmt"
 	"os"
+	"github.com/01-edu/z01"
 )
+
+func printString(s string) {
+	for _, r := range s {
+		z01.PrintRune(r)
+	}
+}
 
 func main() {
 	le := len(os.Args)
@@ -11,33 +17,37 @@ func main() {
 		T := make([]byte, 1000)
 		n, err := os.Stdin.Read(T)
 		if err != nil && err.Error() != "EOF" {
-			fmt.Println("Error reading from standard input:", err)
+			printString("Error reading from standard input: " + err.Error() + "\n")
 			return
 		}
 		if n > 0 {
 			T = T[:n-1]
-			for string(T) == "Hello" {
-				fmt.Println(string(T))
+			if string(T) == "Hello" {
+				printString(string(T) + "\n")
 			}
-			fmt.Println(string(T))
+			printString(string(T) + "\n")
 		}
 	} else {
 		for _, e := range os.Args[1:] {
 			file, err := os.Open(e)
 			if err != nil {
-				fmt.Println("ERROR: open " + os.Args[1] + ": no such file or directory")
+				printString("ERROR: open " + e + ": no such file or directory\n")
 				return
 			}
 
 			stat, errState := file.Stat()
 			if errState != nil {
-				fmt.Println("size non")
+				printString("size non\n")
+				return
 			}
 			Tab := make([]byte, stat.Size())
-			file.Read(Tab)
-			fmt.Print(string(Tab))
+			_, err = file.Read(Tab)
+			if err != nil {
+				printString("Error reading file: " + err.Error() + "\n")
+				return
+			}
+			printString(string(Tab) + "\n")
 			file.Close()
-			fmt.Println()
 		}
 	}
 }
