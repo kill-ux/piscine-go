@@ -41,14 +41,11 @@ func main() {
 	setPoint(points)
 	x := IntToString{Value: points.x}
 	y := IntToString{Value: points.y}
-
 	strX := x.ToString()
 	strY := y.ToString()
-	
 	str := "x = " + strX + ", y = " + strY
 	for _, r := range str {
 		z01.PrintRune(r)
 	}
-	
-	z01.PrintRune('\n') 
+	z01.PrintRune('\n')
 }
