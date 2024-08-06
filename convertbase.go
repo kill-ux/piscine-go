@@ -1,4 +1,4 @@
-package main
+package piscine
 
 func Power(nb int, power int) int {
 	if nb == 0 && power == 0 {
