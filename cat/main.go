@@ -32,7 +32,9 @@ func main() {
 		for _, e := range os.Args[1:] {
 			file, err := os.Open(e)
 			if err != nil {
-				printString("ERROR: open " + e + ": no such file or directory\n")
+				printString("ERROR: ")
+				printString(err.Error())
+				z01.PrintRune('\n')
 				return
 			}
 
