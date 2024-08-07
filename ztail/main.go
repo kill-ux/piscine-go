@@ -60,13 +60,13 @@ func main() {
 				if err != nil {
 					os.Stdout.Write([]byte(err.Error()))
 					os.Stdout.Write([]byte{'\n'})
+					os.Stdout.Write([]byte{'\n'})
 					count++
 				} else {
 					stat, _ := file.Stat()
 					Tab := make([]byte, stat.Size())
 					file.Read(Tab)
 					file.Close()
-					os.Stdout.Write([]byte{'\n'})
 					os.Stdout.Write([]byte("==> "))
 					os.Stdout.Write([]byte(e))
 					os.Stdout.Write([]byte(" <=="))
