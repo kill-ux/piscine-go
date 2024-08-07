@@ -1,14 +1,11 @@
-
-
 package main
 
 import (
 	"fmt"
-	"github.com/01-edu/z01"
 	"os"
 )
 
-func AtoiZ(s string) int {
+func Atoi(s string) int {
 	num := 0
 	sign := 1
 	for i, element := range s {
@@ -35,45 +32,37 @@ func numberOfBytes(args []string) (int, []string) {
 	nbytes := 0
 	var files []string
 	for i, v := range args {
-		var err error
-		_, err = AtoiZ(v)
 		if v == "-c" {
 			if i >= n-1 {
-				fmt.Printf("tail: option requires an argument -- 'c'\nTry 'tail --help' for more information.")
+				fmt.Printf("tail: option requires an argument -- 'c'\nTry 'tail --help' for more information.\n")
 				os.Exit(1)
 			}
 			arg := args[i+1]
-
-			nbytes, err = strconv.Atoi(arg)
-
-			if err != nil {
+			nbytes = Atoi(arg)
+			if nbytes == 0 && arg != "0" {
 				fmt.Printf("tail: invalid number of bytes: %s\n", arg)
 				os.Exit(1)
 			}
 			continue
 		}
 
-		if err != nil {
+		if Atoi(v) == 0 && v != "0" {
 			files = append(files, v)
 		}
-
 	}
 	return nbytes, files
 }
 
 func fileSize(fi *os.File) int64 {
 	fil, err := fi.Stat()
-
 	if err != nil {
 		fmt.Println(err.Error())
 		return 0
 	}
-
 	return fil.Size()
 }
 
 func main() {
-
 	n := len(os.Args)
 	if n < 4 {
 		fmt.Println("Not enough arguments")
@@ -84,7 +73,6 @@ func main() {
 
 	printName := len(files) > 1
 
-	//open files for reading only
 	for j, f := range files {
 		fi, err := os.Open(f)
 		if err != nil {
@@ -93,20 +81,20 @@ func main() {
 		}
 		if printName {
 			fmt.Printf("==> %s <==\n", f)
-			
 		}
-		read := make([]byte, int(nbytes))
+
+		read := make([]byte, nbytes)
 		_, er := fi.ReadAt(read, fileSize(fi)-int64(nbytes))
 		if er != nil {
 			fmt.Println(er.Error())
 		}
 
 		for _, c := range read {
-			z01.PrintRune(rune(c))
+			fmt.Printf("%c", c)
 		}
 
 		if j < len(files)-1 {
-			z01.PrintRune('\n')
+			fmt.Println()
 		}
 
 		fi.Close()
