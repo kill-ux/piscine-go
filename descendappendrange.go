@@ -2,11 +2,8 @@ package piscine
 
 func DescendAppendRange(max, min int) []int {
 	tab := []int{}
-	if min < max {
-		for i := max; i > min; i-- {
-			tab = append(tab, i)
-		}
-		return tab
+	for i := max; i > min; i-- {
+		tab = append(tab, i)
 	}
 	return tab
 }
