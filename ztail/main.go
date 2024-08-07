@@ -76,12 +76,13 @@ func main() {
 					Tab := make([]byte, stat.Size())
 					file.Read(Tab)
 					file.Close()
-					os.Stdout.Write([]byte("==> "))
-					os.Stdout.Write([]byte(e))
-					os.Stdout.Write([]byte(" <=="))
 					if i != 0 {
 						os.Stdout.Write([]byte{'\n'})
 					}
+					os.Stdout.Write([]byte("==> "))
+					os.Stdout.Write([]byte(e))
+					os.Stdout.Write([]byte(" <=="))
+					os.Stdout.Write([]byte{'\n'})
 					if size >= len(Tab) {
 						for _, e := range Tab {
 							os.Stdout.Write([]byte{e})
