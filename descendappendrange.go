@@ -8,5 +8,5 @@ func DescendAppendRange(max, min int) []int {
 		}
 		return tab
 	}
-	return nil
+	return []int{}
 }
