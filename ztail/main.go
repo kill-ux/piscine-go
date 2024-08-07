@@ -79,7 +79,6 @@ func main() {
 					os.Stdout.Write([]byte("==> "))
 					os.Stdout.Write([]byte(e))
 					os.Stdout.Write([]byte(" <=="))
-					os.Stdout.Write([]byte{'\n'})
 					if i != 0 {
 						os.Stdout.Write([]byte{'\n'})
 					}
