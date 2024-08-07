@@ -1,11 +1,10 @@
 package main
 
 import (
-	"fmt"
 	"os"
 )
 
-func Atoi(s string) int {
+func AtoiZ(s string) int {
 	num := 0
 	sign := 1
 	for i, element := range s {
@@ -27,76 +26,67 @@ func Atoi(s string) int {
 	return num * sign
 }
 
-func numberOfBytes(args []string) (int, []string) {
-	n := len(args)
-	nbytes := 0
-	var files []string
-	for i, v := range args {
-		if v == "-c" {
-			if i >= n-1 {
-				fmt.Printf("tail: option requires an argument -- 'c'\nTry 'tail --help' for more information.\n")
-				os.Exit(1)
-			}
-			arg := args[i+1]
-			nbytes = Atoi(arg)
-			if nbytes == 0 && arg != "0" {
-				fmt.Printf("tail: invalid number of bytes: %s\n", arg)
-				os.Exit(1)
-			}
-			continue
-		}
-
-		if Atoi(v) == 0 && v != "0" {
-			files = append(files, v)
-		}
-	}
-	return nbytes, files
-}
-
-func fileSize(fi *os.File) int64 {
-	fil, err := fi.Stat()
-	if err != nil {
-		fmt.Println(err.Error())
-		return 0
-	}
-	return fil.Size()
-}
-
 func main() {
-	n := len(os.Args)
-	if n < 4 {
-		fmt.Println("Not enough arguments")
+	le := len(os.Args)
+	if le == 1 {
 		os.Exit(1)
-	}
-
-	nbytes, files := numberOfBytes(os.Args[1:])
-
-	printName := len(files) > 1
-
-	for j, f := range files {
-		fi, err := os.Open(f)
-		if err != nil {
-			fmt.Printf("tail: cannot open '%s' for reading: No such file or directory\n", f)
-			os.Exit(1)
+	} else if os.Args[1] == "-c" && os.Args[2] >= "0" && os.Args[2] <= "9" {
+		if le == 4 {
+			size := AtoiZ(os.Args[2])
+			file, err := os.Open(os.Args[3])
+			if err != nil {
+				os.Stdout.Write([]byte(err.Error()))
+				os.Stdout.Write([]byte{'\n'})
+				os.Exit(1)
+			}
+			stat, _ := file.Stat()
+			Tab := make([]byte, stat.Size())
+			file.Read(Tab)
+			if size >= len(Tab) {
+				for _, e := range Tab {
+					os.Stdout.Write([]byte{e})
+				}
+			} else {
+				for _, e := range Tab[len(Tab)-size:] {
+					os.Stdout.Write([]byte{e})
+				}
+			}
+			file.Close()
+		} else if le > 4 {
+			count := 0
+			for i, e := range os.Args[3:] {
+				size := AtoiZ(os.Args[2])
+				file, err := os.Open(e)
+				if err != nil {
+					os.Stdout.Write([]byte(err.Error()))
+					os.Stdout.Write([]byte{'\n'})
+					if i == len(os.Args[3:])-1 {
+						os.Stdout.Write([]byte{'\n'})
+					}
+					count++
+				} else {
+					stat, _ := file.Stat()
+					Tab := make([]byte, stat.Size())
+					file.Read(Tab)
+					file.Close()
+					os.Stdout.Write([]byte("==> "))
+					os.Stdout.Write([]byte(e))
+					os.Stdout.Write([]byte(" <=="))
+					os.Stdout.Write([]byte{'\n'})
+					if size >= len(Tab) {
+						for _, e := range Tab {
+							os.Stdout.Write([]byte{e})
+						}
+					} else {
+						for _, e := range Tab[len(Tab)-size:] {
+							os.Stdout.Write([]byte{e})
+						}
+					}
+				}
+			}
+			if count > 0 {
+				os.Exit(1)
+			}
 		}
-		if printName {
-			fmt.Printf("==> %s <==\n", f)
-		}
-
-		read := make([]byte, nbytes)
-		_, er := fi.ReadAt(read, fileSize(fi)-int64(nbytes))
-		if er != nil {
-			fmt.Println(er.Error())
-		}
-
-		for _, c := range read {
-			fmt.Printf("%c", c)
-		}
-
-		if j < len(files)-1 {
-			fmt.Println()
-		}
-
-		fi.Close()
 	}
 }
