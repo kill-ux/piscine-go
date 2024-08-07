@@ -5,6 +5,7 @@ import (
 	"os"
 )
 
+// AtoiZ converts a string to an integer, similar to strconv.Atoi but handles errors differently.
 func AtoiZ(s string) int {
 	num := 0
 	sign := 1
@@ -27,24 +28,29 @@ func AtoiZ(s string) int {
 	return num * sign
 }
 
+// PrintTableOfByte prints the contents of the table (either error messages or file contents).
 func PrintTableOfByte(Table map[string]bool) {
 	for key, value := range Table {
 		if value {
-			fmt.Print(key)
+			fmt.Print(key) // Error messages
 		} else {
-			fmt.Print(key)
+			fmt.Print(key) // File contents
 		}
 	}
 }
 
 func main() {
-	le := len(os.Args)
+	args := os.Args
+	le := len(args)
 	if le == 1 {
 		os.Exit(1)
-	} else if os.Args[1] == "-c" && os.Args[2] >= "0" && os.Args[2] <= "9" {
+	}
+
+	if args[1] == "-c" && args[2] >= "0" && args[2] <= "9" {
+		size := AtoiZ(args[2])
 		if le == 4 {
-			size := AtoiZ(os.Args[2])
-			file, err := os.Open(os.Args[3])
+			// Single file operation
+			file, err := os.Open(args[3])
 			if err != nil {
 				fmt.Println(err)
 				os.Exit(1)
@@ -65,10 +71,10 @@ func main() {
 				fmt.Print(string(Tab[len(Tab)-size:]))
 			}
 		} else if le > 4 {
+			// Multiple files operation
 			T := make(map[string]bool, le-3)
 			count := 0
-			for _, e := range os.Args[3:] {
-				size := AtoiZ(os.Args[2])
+			for i, e := range args[3:] {
 				file, err := os.Open(e)
 				if err != nil {
 					T[err.Error()+"\n"] = true
@@ -89,7 +95,11 @@ func main() {
 					} else {
 						str = string(Tab[len(Tab)-size:])
 					}
-					T["==> "+e+" <==\n"+str+"\n"] = false
+					if len(args[3:]) - 1 == i {
+						T["==> "+e+" <==\n"+str] = false
+					} else {
+						T["==> "+e+" <==\n"+str+"\n"] = false
+					}
 				}
 			}
 			PrintTableOfByte(T)
