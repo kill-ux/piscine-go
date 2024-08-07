@@ -70,6 +70,7 @@ func main() {
 					os.Stdout.Write([]byte("==> "))
 					os.Stdout.Write([]byte(e))
 					os.Stdout.Write([]byte(" <=="))
+					os.Stdout.Write([]byte{'\n'})
 					if size >= len(Tab) {
 						for _, e := range Tab {
 							os.Stdout.Write([]byte{e})
