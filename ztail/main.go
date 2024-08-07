@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"os"
 )
 
@@ -26,6 +27,16 @@ func AtoiZ(s string) int {
 	return num * sign
 }
 
+func PrintTableOfByte(Table map[string]bool) {
+	for key, value := range Table {
+		if value {
+			fmt.Print(key)
+		} else {
+			fmt.Print(key)
+		}
+	}
+}
+
 func main() {
 	le := len(os.Args)
 	if le == 1 {
@@ -35,53 +46,53 @@ func main() {
 			size := AtoiZ(os.Args[2])
 			file, err := os.Open(os.Args[3])
 			if err != nil {
-				os.Stdout.Write([]byte(err.Error()))
-				os.Stdout.Write([]byte{'\n'})
+				fmt.Println(err)
 				os.Exit(1)
 			}
+			defer file.Close()
+
 			stat, _ := file.Stat()
 			Tab := make([]byte, stat.Size())
-			file.Read(Tab)
-			if size >= len(Tab) {
-				for _, e := range Tab {
-					os.Stdout.Write([]byte{e})
-				}
-			} else {
-				for _, e := range Tab[len(Tab)-size:] {
-					os.Stdout.Write([]byte{e})
-				}
+			_, err = file.Read(Tab)
+			if err != nil {
+				fmt.Println(err)
+				os.Exit(1)
 			}
-			file.Close()
+
+			if size >= len(Tab) {
+				fmt.Print(string(Tab))
+			} else {
+				fmt.Print(string(Tab[len(Tab)-size:]))
+			}
 		} else if le > 4 {
+			T := make(map[string]bool, le-3)
 			count := 0
 			for _, e := range os.Args[3:] {
 				size := AtoiZ(os.Args[2])
 				file, err := os.Open(e)
 				if err != nil {
-					os.Stdout.Write([]byte(err.Error()))
-					os.Stdout.Write([]byte{'\n'})
-					os.Stdout.Write([]byte{'\n'})
+					T[err.Error()+"\n"] = true
 					count++
 				} else {
 					stat, _ := file.Stat()
 					Tab := make([]byte, stat.Size())
-					file.Read(Tab)
-					file.Close()
-					os.Stdout.Write([]byte("==> "))
-					os.Stdout.Write([]byte(e))
-					os.Stdout.Write([]byte(" <=="))
-					os.Stdout.Write([]byte{'\n'})
-					if size >= len(Tab) {
-						for _, e := range Tab {
-							os.Stdout.Write([]byte{e})
-						}
-					} else {
-						for _, e := range Tab[len(Tab)-size:] {
-							os.Stdout.Write([]byte{e})
-						}
+					_, err = file.Read(Tab)
+					if err != nil {
+						T[err.Error()+"\n"] = true
+						count++
 					}
+					file.Close()
+
+					str := ""
+					if size >= len(Tab) {
+						str = string(Tab)
+					} else {
+						str = string(Tab[len(Tab)-size:])
+					}
+					T["==> "+e+" <==\n"+str+"\n"] = false
 				}
 			}
+			PrintTableOfByte(T)
 			if count > 0 {
 				os.Exit(1)
 			}
