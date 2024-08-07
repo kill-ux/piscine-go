@@ -60,7 +60,7 @@ func main() {
 				if err != nil {
 					os.Stdout.Write([]byte(err.Error()))
 					os.Stdout.Write([]byte{'\n'})
-					if i == len(os.Args[3:])-1 {
+					if i == len(os.Args[3:])-1 || len(os.Args[3:]) == 2 {
 						os.Stdout.Write([]byte{'\n'})
 					}
 					count++
