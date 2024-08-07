@@ -1,8 +1,4 @@
-package main
-
-import (
-	"fmt"
-)
+package piscine
 
 func ShoppingListSort(slice []string) []string {
 	for j := 1; j < len(slice); j++ {
@@ -15,9 +11,4 @@ func ShoppingListSort(slice []string) []string {
 		}
 	}
 	return slice
-}
-
-func main() {
-	slice := []string{"Pineapple", "Honey", "Mushroom", "Tea", "Pepper", "Milk"}
-	fmt.Println(ShoppingListSort(slice))
 }
