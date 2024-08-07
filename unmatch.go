@@ -6,12 +6,9 @@ func Unmatch(a []int) int {
 		for _, element := range a {
 			if e == element {
 				count++
-				if count == 2 {
-					break
-				}
 			}
 		}
-		if count == 1 {
+		if count%2 == 1 {
 			return e
 		}
 	}
