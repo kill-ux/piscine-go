@@ -54,13 +54,20 @@ func main() {
 			file.Close()
 		} else if le > 4 {
 			count := 0
+			index := 0
+			for k, e := range os.Args[3:] {
+				_, err := os.Open(e)
+				if err != nil {
+					index = k
+				}
+			}
 			for i, e := range os.Args[3:] {
 				size := AtoiZ(os.Args[2])
 				file, err := os.Open(e)
 				if err != nil {
 					os.Stdout.Write([]byte(err.Error()))
 					os.Stdout.Write([]byte{'\n'})
-					if i == len(os.Args[3:])-1 || len(os.Args[3:]) == 2 {
+					if i == index {
 						os.Stdout.Write([]byte{'\n'})
 					}
 					count++
