@@ -3,117 +3,85 @@ package main
 import (
 	"fmt"
 	"os"
+	"strconv"
+
+	"github.com/01-edu/z01"
 )
 
-// AtoiZ converts a string to an integer, similar to strconv.Atoi but handles errors differently.
-func AtoiZ(s string) int {
-	num := 0
-	sign := 1
-	for i, element := range s {
-		if i == 0 {
-			if element == '+' {
-				sign = 1
-				continue
-			} else if element == '-' {
-				sign = -1
-				continue
+func numberOfBytes(args []string) (int, []string) {
+	n := len(args)
+	nbytes := 0
+	var files []string
+	for i, v := range args {
+		var err error
+		_, err = strconv.Atoi(v)
+		if v == "-c" {
+			if i >= n-1 {
+				fmt.Printf("tail: option requires an argument -- 'c'\nTry 'tail --help' for more information.")
+				os.Exit(1)
 			}
+			arg := args[i+1]
+
+			nbytes, err = strconv.Atoi(arg)
+			if err != nil {
+				fmt.Printf("tail: invalid number of bytes: %s\n", arg)
+				os.Exit(1)
+			}
+			continue
 		}
-		if element < '0' || element > '9' {
-			return 0
+
+		if err != nil {
+			files = append(files, v)
 		}
-		basic := int(element - '0')
-		num = num*10 + basic
+
 	}
-	return num * sign
+	return nbytes, files
 }
 
-// PrintTableOfByte prints the contents of the table (either error messages or file contents).
-func PrintTableOfByte(errors []string, files map[string]string) {
-	for _, err := range errors {
-		fmt.Print(err) // Print all errors
+func fileSize(fi *os.File) int64 {
+	fil, err := fi.Stat()
+	if err != nil {
+		fmt.Println(err.Error())
+		return 0
 	}
-	for header, content := range files {
-		fmt.Print(header)  // Print file headers
-		fmt.Print(content) // Print file contents
-	}
+
+	return fil.Size()
 }
 
 func main() {
-	args := os.Args
-	le := len(args)
-
-	if le == 1 {
+	n := len(os.Args)
+	if n < 4 {
+		fmt.Println("Not enough arguments")
 		os.Exit(1)
 	}
 
-	if args[1] == "-c" && args[2] >= "0" && args[2] <= "9" {
-		size := AtoiZ(args[2])
-		if le == 4 {
-			// Single file operation
-			file, err := os.Open(args[3])
-			if err != nil {
-				fmt.Println(err)
-				os.Exit(1)
-			}
-			defer file.Close()
+	nbytes, files := numberOfBytes(os.Args[1:])
 
-			stat, _ := file.Stat()
-			Tab := make([]byte, stat.Size())
-			_, err = file.Read(Tab)
-			if err != nil {
-				fmt.Println(err)
-				os.Exit(1)
-			}
+	printName := len(files) > 1
 
-			if size >= len(Tab) {
-				fmt.Print(string(Tab))
-			} else {
-				fmt.Print(string(Tab[len(Tab)-size:]))
-			}
-		} else if le > 4 {
-			// Multiple files operation
-			errors := []string{}
-			files := make(map[string]string)
-			for i, e := range args[3:] {
-				file, err := os.Open(e)
-				if err != nil {
-					errors = append(errors, err.Error())
-				} else {
-					stat, _ := file.Stat()
-					Tab := make([]byte, stat.Size())
-					_, err = file.Read(Tab)
-					if err != nil {
-						errors = append(errors, err.Error())
-					}
-					file.Close()
-
-					str := ""
-					if size >= len(Tab) {
-						str = string(Tab)
-					} else {
-						str = string(Tab[len(Tab)-size:])
-					}
-
-					files["==> "+e+" <==\n"] = str
-				}
-			}
-
-			// Print errors with the last one ending with a newline
-			if len(errors) > 0 {
-				for i := 0; i < len(errors)-1; i++ {
-					fmt.Print(errors[i] + "\n")
-				}
-				fmt.Print(errors[len(errors)-1]) // Last error without newline
-			}
-
-			// Print file contents
-			PrintTableOfByte([]string{}, files)
-
-			// Exit status based on error count
-			if len(errors) > 0 {
-				os.Exit(1)
-			}
+	for j, f := range files {
+		fi, err := os.Open(f)
+		if err != nil {
+			fmt.Printf("tail: cannot open '%s' for reading: No such file or directory\n", f)
+			os.Exit(1)
 		}
+		if printName {
+			fmt.Printf("==> %s <==\n", f)
+		}
+		read := make([]byte, int(nbytes))
+		_, er := fi.ReadAt(read, fileSize(fi)-int64(nbytes))
+		if er != nil {
+			fmt.Println(er.Error())
+		}
+
+		for _, c := range read {
+			z01.PrintRune(rune(c))
+		}
+
+		if j < len(files)-1 {
+			z01.PrintRune('\n')
+		}
+
+		fi.Close()
 	}
 }
