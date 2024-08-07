@@ -30,8 +30,8 @@ func AtoiZ(s string) int {
 
 // PrintTableOfByte prints the contents of the table (either error messages or file contents).
 func PrintTableOfByte(Table map[string]bool) {
-	for key, value := range Table {
-		if value {
+	for key, isError := range Table {
+		if isError {
 			fmt.Print(key) // Error messages
 		} else {
 			fmt.Print(key) // File contents
@@ -42,6 +42,7 @@ func PrintTableOfByte(Table map[string]bool) {
 func main() {
 	args := os.Args
 	le := len(args)
+
 	if le == 1 {
 		os.Exit(1)
 	}
@@ -73,19 +74,19 @@ func main() {
 		} else if le > 4 {
 			// Multiple files operation
 			T := make(map[string]bool, le-3)
-			count := 0
+			errorCount := 0
 			for i, e := range args[3:] {
 				file, err := os.Open(e)
 				if err != nil {
 					T[err.Error()+"\n"] = true
-					count++
+					errorCount++
 				} else {
 					stat, _ := file.Stat()
 					Tab := make([]byte, stat.Size())
 					_, err = file.Read(Tab)
 					if err != nil {
 						T[err.Error()+"\n"] = true
-						count++
+						errorCount++
 					}
 					file.Close()
 
@@ -95,7 +96,8 @@ func main() {
 					} else {
 						str = string(Tab[len(Tab)-size:])
 					}
-					if len(args[3:]) - 1 == i {
+
+					if len(args[3:])-1 == i {
 						T["==> "+e+" <==\n"+str] = false
 					} else {
 						T["==> "+e+" <==\n"+str+"\n"] = false
@@ -103,7 +105,7 @@ func main() {
 				}
 			}
 			PrintTableOfByte(T)
-			if count > 0 {
+			if errorCount > 0 {
 				os.Exit(1)
 			}
 		}
