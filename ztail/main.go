@@ -47,21 +47,28 @@ func main() {
 			}
 			file.Close()
 		} else if le > 4 {
-			for _, e := range os.Args[3:] {
+			for i, e := range os.Args[3:] {
 				size := AtoiZ(os.Args[2])
 				file, err := os.Open(e)
 				if err != nil {
 					os.Stdout.Write([]byte(err.Error()))
 					os.Stdout.Write([]byte{'\n'})
-					os.Exit(1)
+					if i == len(os.Args[3:])-1 {
+						os.Exit(1)
+					}
+				} else {
+					stat, _ := file.Stat()
+					Tab := make([]byte, stat.Size())
+					file.Read(Tab)
+					file.Close()
+					os.Stdout.Write([]byte("==> "))
+					os.Stdout.Write([]byte(e))
+					os.Stdout.Write([]byte(" <=="))
+					os.Stdout.Write([]byte{'\n'})
+					for _, e := range Tab[len(Tab)-size:] {
+						os.Stdout.Write([]byte{e})
+					}
 				}
-				stat, _ := file.Stat()
-				Tab := make([]byte, stat.Size())
-				file.Read(Tab)
-				for _, e := range Tab[len(Tab)-size:] {
-					os.Stdout.Write([]byte{e})
-				}
-				file.Close()
 			}
 		}
 	}
