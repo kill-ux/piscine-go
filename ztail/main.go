@@ -31,13 +31,14 @@ func main() {
 	if le == 1 {
 		os.Exit(1)
 	} else if os.Args[1] == "-c" && os.Args[2] >= "0" && os.Args[2] <= "9" {
+		count := 0
 		if le == 4 {
 			size := AtoiZ(os.Args[2])
 			file, err := os.Open(os.Args[3])
 			if err != nil {
 				os.Stdout.Write([]byte(err.Error()))
 				os.Stdout.Write([]byte{'\n'})
-				os.Exit(1)
+				count++
 			}
 			stat, _ := file.Stat()
 			Tab := make([]byte, stat.Size())
@@ -60,7 +61,7 @@ func main() {
 					os.Stdout.Write([]byte(err.Error()))
 					os.Stdout.Write([]byte{'\n'})
 					if i == len(os.Args[3:])-1 {
-						os.Exit(1)
+						count++
 					}
 				} else {
 					stat, _ := file.Stat()
@@ -82,6 +83,9 @@ func main() {
 					}
 				}
 			}
+		}
+		if count > 0 {
+			os.Exit(1)
 		}
 	}
 }
