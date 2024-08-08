@@ -1,4 +1,4 @@
-package main
+package piscine
 
 import (
 	"github.com/01-edu/z01"
@@ -25,10 +25,4 @@ func PrintCombN(n int) {
 	first := true
 	printCombNRecursive(n, "", 0, &first)
 	z01.PrintRune('\n')
-}
-
-func main() {
-	PrintCombN(1)
-	PrintCombN(3)
-	PrintCombN(9)
 }
