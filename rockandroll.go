@@ -1,8 +1,4 @@
-package main
-
-import (
-	"fmt"
-)
+package piscine
 
 func RockAndRoll(n int) string {
 	if n < 0 {
@@ -16,10 +12,4 @@ func RockAndRoll(n int) string {
 	} else {
 		return "error: non divisible\n"
 	}
-}
-
-func main() {
-	fmt.Println(RockAndRoll(4))
-	fmt.Println(RockAndRoll(9))
-	fmt.Println(RockAndRoll(6))
 }
