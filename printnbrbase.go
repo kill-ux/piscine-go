@@ -4,7 +4,7 @@ import (
 	"github.com/01-edu/z01"
 )
 
-func PrintStr(s string) {
+func PStr(s string) {
 	for _, r := range s {
 		z01.PrintRune(r)
 	}
@@ -29,7 +29,7 @@ func PrintNbrBase(nbr int, base string) {
 
 	if breckloop && le >= 2 {
 		if nbr == 9223372036854775807 {
-			PrintStr("9223372036854775807\n")
+			PStr("9223372036854775807\n")
 		} else {
 			var result []rune
 			for nbr > 0 {
