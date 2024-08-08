@@ -27,6 +27,7 @@ func OpenDoor(ptrDoor *Door) {
 	PrintStr("Door Opening...\n")
 	ptrDoor.state = OPEN
 }
+}
 
 func IsDoorOpen(Door *Door) bool {
 	PrintStr("is the Door opened ?\n")
