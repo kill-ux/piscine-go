@@ -1,8 +1,4 @@
-package main
-
-import (
-	"fmt"
-)
+package piscine
 
 func PodiumPosition(podium [][]string) [][]string {
 	for j := 1; j < len(podium); j++ {
@@ -13,14 +9,4 @@ func PodiumPosition(podium [][]string) [][]string {
 		}
 	}
 	return podium
-}
-
-func main() {
-	p4 := []string{"4th Place"}
-	p3 := []string{"3rd Place"}
-	p2 := []string{"2nd Place"}
-	p1 := []string{"1st Place"}
-
-	position := [][]string{p4, p3, p2, p1}
-	fmt.Println(PodiumPosition(position))
 }
