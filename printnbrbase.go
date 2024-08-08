@@ -31,7 +31,7 @@ func PrintNbrBase(nbr int, base string) {
 		if nbr == 9223372036854775807 {
 			PStr("9223372036854775807")
 		} else if nbr == -9223372036854775808 {
-			PStr("9223372036854775807")
+			PStr("-9223372036854775808")
 		} else {
 			if nbr < 0 {
 				nbr *= -1
