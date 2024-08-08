@@ -1,8 +1,4 @@
-package main
-
-import (
-	"fmt"
-)
+package piscine
 
 func LoafOfBread(str string) string {
 	if len(str) == 0 {
@@ -22,10 +18,4 @@ func LoafOfBread(str string) string {
 		}
 	}
 	return strString + "\n"
-}
-
-func main() {
-	fmt.Print(LoafOfBread("deliciousbread"))
-	fmt.Print(LoafOfBread("This is a loaf of bread"))
-	fmt.Print(LoafOfBread("loaf"))
 }
