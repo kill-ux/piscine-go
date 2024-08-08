@@ -10,13 +10,14 @@ func LoafOfBread(str string) string {
 	var result string
 	count := 0
 	for i, e := range str {
-		if e != ' ' {
-			result += string(e)
-			count++
-		}
-		if count == 5 && i != len(str)-1 {
-			result += " "
+		if count == 5 {
+			if i != len(str)-2 {
+				result += " "
+			}
 			count = 0
+		} else if e != ' ' {
+			count++
+			result += string(e)
 		}
 	}
 
