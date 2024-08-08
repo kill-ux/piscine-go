@@ -1,26 +1,34 @@
-package piscine
+package main
 
 import (
 	"github.com/01-edu/z01"
 )
 
-func printCombNRecursive(n int, current string, start int) {
+func printCombNRecursive(n int, current string, start int, first *bool) {
 	if n == 0 {
-		for nbr := 0; nbr < len(current); nbr++ {
-			z01.PrintRune(rune(current[nbr]))
-		}
-		if current != "" {
+		if !*first {
 			z01.PrintRune(',')
 			z01.PrintRune(' ')
+		}
+		*first = false
+		for _, c := range current {
+			z01.PrintRune(c)
 		}
 		return
 	}
 	for i := start; i <= 9; i++ {
-		printCombNRecursive(n-1, current+string('0'+i), i+1)
+		printCombNRecursive(n-1, current+string('0'+i), i+1, first)
 	}
 }
 
 func PrintCombN(n int) {
-	printCombNRecursive(n, "", 0)
+	first := true
+	printCombNRecursive(n, "", 0, &first)
 	z01.PrintRune('\n')
+}
+
+func main() {
+	PrintCombN(1)
+	PrintCombN(3)
+	PrintCombN(9)
 }
