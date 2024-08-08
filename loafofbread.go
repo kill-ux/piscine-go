@@ -8,9 +8,11 @@ func LoafOfBread(str string) string {
 	}
 	strString := ""
 	count := 0
-	for _, e := range str {
+	for i, e := range str {
 		if count == 5 {
-			strString += " "
+			if i != len(str)-1 {
+				strString += " "
+			}
 			count = 0
 		} else if e != ' ' {
 			count++
