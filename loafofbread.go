@@ -3,27 +3,30 @@ package piscine
 func LoafOfBread(str string) string {
 	if len(str) == 0 {
 		return "\n"
-	} else if len(str) < 5 {
+	}
+	if len(str) < 5 {
 		return "Invalid Output\n"
 	}
-
 	var result string
+	var skip string
 	count := 0
-	for i, e := range str {
-		if count == 5 {
-			if i != len(str)-2 {
-				result += " "
-			}
-			count = 0
-		} else if e != ' ' {
-			count++
-			result += string(e)
+
+	for _, char := range str {
+		if count%6 != 5 && char == ' ' {
+			continue
+		}
+		if count%6 == 5 {
+			skip += " "
+		} else {
+			skip += string(char)
+		}
+		count++
+	}
+	for i := len(skip) - 1; i >= 0; i-- {
+		if skip[i] != ' ' {
+			result = skip[:i+1]
+			break
 		}
 	}
-
-	if result[len(result)-1] != '\n' {
-		result += "\n"
-	}
-
-	return result
+	return result + "\n"
 }
