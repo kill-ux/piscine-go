@@ -1,8 +1,6 @@
 package piscine
 
 import (
-	"fmt"
-
 	"github.com/01-edu/z01"
 )
 
@@ -43,14 +41,14 @@ func SolveEightQueens() bool {
 	TabJplusI := make(map[int]bool)
 	TabJmoinI := make(map[int]bool)
 	result := [8]int{}
-	if Solve(1, TabJ, TabJplusI, TabJmoinI, result) {
-		return true
-	}
-	return false
+	return Solve(1, TabJ, TabJplusI, TabJmoinI, result)
 }
 
 func EightQueens() {
 	if !SolveEightQueens() {
-		fmt.Print("No solution found")
+		for _, e := range "No solution found" {
+			z01.PrintRune(rune(e + 48))
+		}
+		z01.PrintRune('\n')
 	}
 }
