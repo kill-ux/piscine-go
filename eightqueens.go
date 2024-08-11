@@ -4,6 +4,23 @@ import (
 	"github.com/01-edu/z01"
 )
 
+func EightQueens() {
+	if !SolveEightQueens() {
+		for _, e := range "No solution found" {
+			z01.PrintRune(rune(e + 48))
+		}
+		z01.PrintRune('\n')
+	}
+}
+
+func SolveEightQueens() bool {
+	var TabJ map[int]bool
+	var TabJplusI map[int]bool
+	var TabJmoinI map[int]bool
+	result := [8]int{}
+	return Solve(1, TabJ, TabJplusI, TabJmoinI, result)
+}
+
 func PrintRune(arr [8]int) {
 	for _, e := range arr {
 		z01.PrintRune(rune(e + 48))
@@ -34,21 +51,4 @@ func Solve(row int, TabJ map[int]bool, TabJplusI map[int]bool, TabJmoinI map[int
 		}
 	}
 	return false
-}
-
-func SolveEightQueens() bool {
-	TabJ := make(map[int]bool)
-	TabJplusI := make(map[int]bool)
-	TabJmoinI := make(map[int]bool)
-	result := [8]int{}
-	return Solve(1, TabJ, TabJplusI, TabJmoinI, result)
-}
-
-func EightQueens() {
-	if !SolveEightQueens() {
-		for _, e := range "No solution found" {
-			z01.PrintRune(rune(e + 48))
-		}
-		z01.PrintRune('\n')
-	}
 }
