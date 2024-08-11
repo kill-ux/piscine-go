@@ -4,12 +4,12 @@ import (
 	"github.com/01-edu/z01"
 )
 
-func EightQueens() bool {
+func EightQueens() {
 	TabJ := map[int]bool{}
 	TabJplusI := map[int]bool{}
 	TabJmoinI := map[int]bool{}
 	result := [8]int{}
-	return Solve(1, TabJ, TabJplusI, TabJmoinI, result)
+	Solve(1, TabJ, TabJplusI, TabJmoinI, result)
 }
 
 func PrintRune(arr [8]int) {
