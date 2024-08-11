@@ -30,9 +30,6 @@ func PrintRune(arr [8]int) {
 
 func Solve(row int, TabJ map[int]bool, TabJplusI map[int]bool, TabJmoinI map[int]bool, result [8]int) bool {
 	if row == 9 {
-		if result[0] != 1 {
-			return true
-		}
 		PrintRune(result)
 		return false
 	}
