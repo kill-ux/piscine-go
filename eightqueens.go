@@ -4,16 +4,7 @@ import (
 	"github.com/01-edu/z01"
 )
 
-func EightQueens() {
-	if !SolveEightQueens() {
-		for _, e := range "No solution found" {
-			z01.PrintRune(e)
-		}
-		z01.PrintRune('\n')
-	}
-}
-
-func SolveEightQueens() bool {
+func EightQueens() bool {
 	TabJ := map[int]bool{}
 	TabJplusI := map[int]bool{}
 	TabJmoinI := map[int]bool{}
