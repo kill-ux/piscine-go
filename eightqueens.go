@@ -1,4 +1,4 @@
-package main
+package piscine
 
 import (
 	"fmt"
@@ -53,8 +53,4 @@ func EightQueens() {
 	if !SolveEightQueens() {
 		fmt.Print("No solution found")
 	}
-}
-
-func main() {
-	EightQueens()
 }
