@@ -1,4 +1,4 @@
-package main
+package piscine
 
 import (
 	"github.com/01-edu/z01"
@@ -51,8 +51,4 @@ func Solve(row int, TabJ map[int]bool, TabJplusI map[int]bool, TabJmoinI map[int
 		}
 	}
 	return false
-}
-
-func main() {
-	EightQueens()
 }
