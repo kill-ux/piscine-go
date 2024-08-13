@@ -1,8 +1,7 @@
 package piscine
 
 func ListReverse(l *List) {
-	var prev *NodeL
-	var next *NodeL
+	var prev, next *NodeL
 	cur := l.Head
 	l.Tail = l.Head
 	for cur != nil {
