@@ -1,14 +1,17 @@
 package piscine
 
 func MergLi(n1 *NodeI, n2 *NodeI) *NodeI {
-	prev := n1
-	var tail *NodeI
-	for prev.Next != nil {
-		prev = prev.Next
-		tail = prev
+	if n1 != nil {
+		prev := n1
+		var tail *NodeI
+		for prev.Next != nil {
+			prev = prev.Next
+			tail = prev
+		}
+		tail.Next = n2
+		return n1
 	}
-	tail.Next = n2
-	return n1
+	return n2
 }
 
 func SortedListMerge(n1 *NodeI, n2 *NodeI) *NodeI {
