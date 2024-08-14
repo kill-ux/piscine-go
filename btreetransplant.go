@@ -1,14 +1,14 @@
 package piscine
 
 func BTreeTransplant(root, node, rplc *TreeNode) *TreeNode {
-	if node.Parent.Right.Data == node.Data {
-		n := node
+	if node.Parent.Right != nil && node.Parent.Right.Data == node.Data {
 		node.Parent.Right = rplc
-		n.Parent = nil
-	} else {
-		n := node
+		rplc.Parent = node.Parent
+		node.Parent = nil
+	} else if node.Parent.Left != nil {
 		node.Parent.Left = rplc
-		n.Parent = nil
+		rplc.Parent = node.Parent
+		node.Parent = nil
 	}
 	return root
 }
